@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocos de Carnaval Rio 2026 | Última Astronave</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .credits {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        .credits a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .filters {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        select, input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .blocos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .bloco-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #667eea;
+        }
+
+        .bloco-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .bloco-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .bloco-nome {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .bloco-hora {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+
+        .bloco-info {
+            margin: 10px 0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .bloco-info strong {
+            color: #333;
+        }
+
+        .bloco-observacoes {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .instagram-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .instagram-link:hover {
+            transform: scale(1.05);
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .blocos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Blocos de Carnaval Rio 2026</h1>
+            <div class="subtitle">Quinta 12/02 até Sábado 14/02</div>
+            <div class="credits">
+                Dados compilados por <a href="https://www.instagram.com/astronave.ultima/" target="_blank">Última Astronave</a><br>
+                📌 Confira sempre as informações no Instagram do bloco - muita coisa pode mudar de última hora!
+            </div>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="searchInput">🔍 Buscar bloco:</label>
+                <input type="text" id="searchInput" placeholder="Digite o nome do bloco...">
+            </div>
+            <div class="filter-group">
+                <label for="dayFilter">📅 Dia:</label>
+                <select id="dayFilter">
+                    <option value="">Todos os dias</option>
+                    <option value="Quinta - 12/02">Quinta - 12/02</option>
+                    <option value="Sexta - 13/02">Sexta - 13/02</option>
+                    <option value="Sábado - 14/02">Sábado - 14/02</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="bairroFilter">📍 Bairro:</label>
+                <select id="bairroFilter">
+                    <option value="">Todos os bairros</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="horaFilter">🕐 Horário:</label>
+                <select id="horaFilter">
+                    <option value="">Todos os horários</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div id="blocosContainer"></div>
+    </div>
+
+    <script>
+        const blocos = [
+            // Quinta - 12/02
+            {dia: "Quinta - 12/02", hora: "16h", nome: "Loucura Suburbana", local: "Rua Ramiro Magalhães", bairro: "Engenho de Dentro", obs: "Loucura Suburbana é um bloco dos pacientes do Instituto Nise de Silveira... é bem lúdico, bem divertido, é diferente. Apesar do nome, não é pra ficar lhouca transtornada de bebida rs é um bloco pra brincar mesmo.", instagram: "https://www.instagram.com/loucurasuburbana/"},
+            {dia: "Quinta - 12/02", hora: "17h", nome: "Cobra Sarada – Escola Edem", local: "R. Paulo César de Andrade", bairro: "Laranjeiras", obs: "", instagram: ""},
+            {dia: "Quinta - 12/02", hora: "17h", nome: "Banda Da Rua Do Mercado", local: "R. Do Mercado", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/bandadaruadomercado/"},
+            {dia: "Quinta - 12/02", hora: "17h", nome: "Batuque Na Justiça", local: "Praça Floriano", bairro: "Centro", obs: "", instagram: ""},
+            {dia: "Quinta - 12/02", hora: "18h", nome: "Bloco Dus Impussivi", local: "R. Lélio Gama", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/blocodusimpussivi/"},
+            {dia: "Quinta - 12/02", hora: "18h", nome: "Bessame Mucho", local: "Posto 1, Aterro do Flamengo", bairro: "Flamengo", obs: "Cortejo de pré-carnaval. Recomendação: vá pela passarela, em frente à rua Silveira Martins e, por ser à noite, prefira andar em grupo.", instagram: "https://www.instagram.com/p/DUmKhalkY7U/"},
+            {dia: "Quinta - 12/02", hora: "18h", nome: "G.R.B.C. Badalo De Santa Teresa", local: "Largo Das Neves", bairro: "Santa Teresa", obs: "", instagram: ""},
+            {dia: "Quinta - 12/02", hora: "18h", nome: "Bloco percussaca", local: "Rua Sara 01", bairro: "Santo Cristo", obs: "", instagram: "https://www.instagram.com/p/DUbE-fXEZbZ/"},
+            {dia: "Quinta - 12/02", hora: "18h", nome: "Bloco Tupife Alfa", local: "Bar Boulevard Olimpico", bairro: "", obs: "Aguardando mais informações", instagram: "https://www.instagram.com/blocotupife/"},
+            {dia: "Quinta - 12/02", hora: "20h", nome: "Bloco 442", local: "Rua do Senado, 1", bairro: "Centro", obs: "Retirar cortesias pelo Sympla. Link no instagram do bloco.", instagram: "https://www.instagram.com/bloco442/"},
+            {dia: "Quinta - 12/02", hora: "20h", nome: "Summer Eletro Brass", local: "Praça XV", bairro: "Praça XV", obs: "Festa Manie e o Cabaret Elétrico na Praça XV - Retirar ingresso", instagram: "https://www.instagram.com/p/DT-hBOoDlyR/"},
+            {dia: "Quinta - 12/02", hora: "20h", nome: "Meu Doce Acaba Hoje", local: "Rua do Mercado 51", bairro: "Centro", obs: "O bloco toca na festa Marimbonde. Evento 0800", instagram: "https://www.instagram.com/p/DUjTHo8ka0R/"},
+
+            // Sexta - 13/02
+            {dia: "Sexta - 13/02", hora: "13h", nome: "Bloco Das Carmelitas", local: "Ladeira De Santa Teresa", bairro: "Santa Teresa", obs: "Desfile. Costuma ser bem cheio, mas é um bloco tradicional que vale a pena assistir", instagram: "https://www.instagram.com/blocodascarmelitas/"},
+            {dia: "Sexta - 13/02", hora: "13h", nome: "Bloco Órfãos Do Brizola", local: "Praça Tiradentes", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/orfaosdobrizola/"},
+            {dia: "Sexta - 13/02", hora: "13h", nome: "O.A.B.C Harmonia", local: "R. Sacadura Cabral", bairro: "Saúde", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "16h", nome: "Bloco Fogo no Cu, Não no Planeta", local: "Local não informado", bairro: "", obs: "Concentração 16hs e 17hs saída. O trajeto será divulgado na quarta ou quinta feira! É um bloco novo e pequeno, primeira vez que vamos sair, expectativa que não encha muito.", instagram: "https://www.instagram.com/fogonobloco/"},
+            {dia: "Sexta - 13/02", hora: "16h", nome: "Banda Cultural Do Jiló", local: "R. Pinto De Figueiredo", bairro: "Tijuca", obs: "", instagram: "https://www.instagram.com/bandadojilo_tijucarj_leoassmar/"},
+            {dia: "Sexta - 13/02", hora: "16h", nome: "Bloco Cultural E Carnavalesco Eu Sou Eu, Jacaré É Bicho D'Água", local: "R. Visc. De Abaeté", bairro: "Vila Isabel", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Bloco Do Caramuela", local: "Praça Jardim Do Méier", bairro: "Méier", obs: "Bloco de forró", instagram: "https://www.instagram.com/caramuelaoficial/"},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Escorrega Mas Não Cai", local: "R. Sacadura Cabral", bairro: "Saúde", obs: "", instagram: "https://www.instagram.com/escorrega2025/"},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Bloco Dos Bancários Vestiu Uma Camisinha Listrada E Saiu Por Aí", local: "Terminal Menezes Cortes", bairro: "Centro", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Bloco Carnavalesco Boêmios Da Lapa", local: "Praça Cardeal Câmara", bairro: "Lapa", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Cata Latas Do Grajaú", local: "Praça Nobel", bairro: "Grajaú", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "17h", nome: "Te Vejo Por Dentro… Sou Da Radiologia", local: "R. Joaquim Silva", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/blocotevejopordentrosourad/"},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Bloco Carnavalesco Rola Preguiçosa Tarda Mas Não Falha", local: "R. Maria Quitéria", bairro: "Ipanema", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Embaixadores Da Folia", local: "Av. Nilo Peçanha", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/embaixadoresdafoliaoficial/"},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Senta Que Eu Empurro", local: "Largo Do Machado", bairro: "Catete", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Bloco Da Sorveteria", local: "Rua Barros De Alarcão", bairro: "Pedra De Guaratiba", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Bloco Meia Dúzia De Gatos Pingados", local: "Av. Cônego Vasconcelos", bairro: "Bangu", obs: "", instagram: "https://www.instagram.com/blocomeiaduziadegatospingados/"},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Bloco Das Piranhas Do Jefinho", local: "Rua Barros De Alarcão", bairro: "Pedra De Guaratiba", obs: "", instagram: "https://www.instagram.com/blocodaspiranhasdojefinho/"},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Banda Carnavalesca Vai Tomar No Azul", local: "Praça Rio Grande Do Norte", bairro: "Engenho De Dentro", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Banda Turma Dos 300 – Chega Mais Grajaú", local: "Rua Júlio Furtado", bairro: "Grajaú", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h", nome: "Bloco Carnavalesco Vermelho E Preto E Coirmãos", local: "Rua Castelo De Guimarães", bairro: "Padre Miguel", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "18h30", nome: "Bloco Dura Realidade", local: "Coreto Modernista", bairro: "Flamengo", obs: "", instagram: "https://www.instagram.com/p/DUl0az9j84N/"},
+            {dia: "Sexta - 13/02", hora: "19h", nome: "Bloco Plugados Elétricos", local: "Praça Varnhagem", bairro: "Tijuca", obs: "", instagram: ""},
+            {dia: "Sexta - 13/02", hora: "23h", nome: "Bloco to be Wild", local: "Rua Lopes de Sousa (Rua Ceará)", bairro: "Praça da Bandeira", obs: "", instagram: "https://www.instagram.com/blocotobewild/"},
+
+            // Sábado - 14/02
+            {dia: "Sábado - 14/02", hora: "05h30", nome: "Bloco Aleatório", local: "Local será informado na véspera", bairro: "", obs: "", instagram: "https://www.instagram.com/oblocoaleatorio/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Cordão Da Bola Preta", local: "R. Primeiro de Março", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/cordaodabolapretaoficial/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Multibloco", local: "Av. Henrique Valadares", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/multibloco/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Bloco Amigos Da Onça", local: "Calçadão da Praia do Flamengo", bairro: "Flamengo", obs: "", instagram: "https://www.instagram.com/blocoamigosdaonca/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Bloco Exagerado", local: "Praça Tiradentes", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/blocoexagerado/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Blocobuster", local: "Praça Alm. Júlio de Noronha", bairro: "Leme", obs: "", instagram: "https://www.instagram.com/blocobuster/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Céu Na Terra", local: "R. Alm. Alexandrino", bairro: "Santa Teresa", obs: "Chegar antes das 6:20 porque costuma lotar", instagram: "https://www.instagram.com/ceunaterrarj/"},
+            {dia: "Sábado - 14/02", hora: "07h", nome: "Bloco Do Forró Da Taylor", local: "Largo São Francisco de Paula", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/forrodataylor/"},
+            {dia: "Sábado - 14/02", hora: "08h", nome: "Bloco Escangalha", local: "Rua Pacheco Leão", bairro: "Jardim Botânico", obs: "", instagram: "https://www.instagram.com/blocoescangalha/"},
+            {dia: "Sábado - 14/02", hora: "09h", nome: "Cordão Da Bola Laranja", local: "Rua Jerônimo Barbalho", bairro: "Campo Grande", obs: "", instagram: "https://www.instagram.com/cordaodabolalaranja/"},
+            {dia: "Sábado - 14/02", hora: "09h", nome: "Skabloco", local: "Aterro do Flamengo, Passarela da Gloria", bairro: "Gloria", obs: "O ska é um gênero musical caracterizado por ritmos rápidos, andamento acelerado e a fusão de estilos caribenhos com jazz e rhythm and blues (R&B) americano.", instagram: "https://www.instagram.com/skabloco/"},
+            {dia: "Sábado - 14/02", hora: "09h", nome: "Bloco Carnavalesco Verde E Branco Do Zumbi", local: "R. Peixoto de Carvalho", bairro: "Zumbi", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "09h", nome: "Blocão Da Barra", local: "Praça do Ó", bairro: "Barra da Tijuca", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "09h", nome: "Cantinho Do Urubu", local: "R. Manuel Marques", bairro: "Turiaçú", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "09h30", nome: "Se não for comer, não tempera", local: "Cabeção do Getúlio", bairro: "Gloria", obs: "Bloco com temas de comida (açaí do Djavan, amor de chocolade do Naldo são exemplos do repertório), é um banquete pronto! Bloco parado no Cabeção do Getúlio", instagram: "https://www.instagram.com/blocotempera/"},
+            {dia: "Sábado - 14/02", hora: "10h", nome: "Bloco Do Beco Do Rato", local: "R. Joaquim Silva", bairro: "Lapa", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "10h", nome: "Exaltação Ao Samba De Enredo No Armazém Senado", local: "Av. Gomes Freire", bairro: "Centro", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "11h", nome: "Bloco Do Barbas", local: "R. Arnaldo Quintela", bairro: "Botafogo", obs: "", instagram: "https://www.instagram.com/blocodobarbas/"},
+            {dia: "Sábado - 14/02", hora: "11h", nome: "Bloco Do Tamanco", local: "R. D", bairro: "Padre Miguel", obs: "", instagram: "https://www.instagram.com/blocodotamanco/"},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Bloco Da Terreirada", local: "Quinta da Boa Vista", bairro: "São Cristóvão", obs: "Um bloco lindo que aborda a cultura brasileira e ancestralidade, com percussão regista pela maestrina Thais Bezerra e direção artistica da Raquel Poti.", instagram: "https://www.instagram.com/blocodaterreirada/"},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Fogo Na Cueca", local: "Praça Edmundo Bitencourt", bairro: "Copacabana", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Soul Da Gema", local: "Av. Lúcio Costa", bairro: "Barra da Tijuca", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Banda Do Choppinho Da Paula Freitas", local: "Av. Atlântica", bairro: "Copacabana", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Enredo Do Meu Samba", local: "Tv. dos Tamoios", bairro: "Flamengo", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Alta Pressão", local: "R. Cel. Agostinho", bairro: "Campo Grande", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "12h", nome: "Bloco Do Serragens", local: "R. Adelaíde Alambari", bairro: "Paquetá", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "13h", nome: "Bloco Brasil", local: "Praça Alm. Júlio de Noronha", bairro: "Leme", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "13h", nome: "Ordinários Elétricos", local: "Av. Infante Dom Henrique (coreto Modernista)", bairro: "Flamengo", obs: "O bloco que chegou pra encurtar a distância entre Rio e Salvador!", instagram: "https://www.instagram.com/ordinarioseletricos/"},
+            {dia: "Sábado - 14/02", hora: "13h", nome: "Batuquebato", local: "Praça Tiradentes", bairro: "Centro", obs: "", instagram: "https://www.instagram.com/batuquebatooficial/"},
+            {dia: "Sábado - 14/02", hora: "13h", nome: "Grbc Quem Me Viu Mentiu", local: "Praia do Zumbi", bairro: "Zumbi", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "13h", nome: "Bumbabloco", local: "R. Sacadura Cabral", bairro: "Saúde", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Grêmio Recreativo Bloco Carnavalesco Tigre Do Méier", local: "Travessa Miracema", bairro: "Méier", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Grbc Turma Do Gato Futebol E Samba", local: "R. Djalma Dutra", bairro: "Pilares", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Bloco Rebarbas", local: "praça Mauro Duarte, esquina da rua São Manuel com Fernandes Guimarães", bairro: "Botafogo", obs: "O bloco é tradição de Botafogo e como o nome diz surgiu da rebarbas do bloco barbas que lota a rua da passagem. O bloco Rebarbas é sábado de carnaval a partir das 14h na praça Mauro Duarte, esquina da rua São Manuel com Fernandes Guimarães. No coração de Botafogo", instagram: "https://www.instagram.com/rebarbasoficial/"},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Bloco Pombo Correio", local: "Blvd. 28 de Setembro", bairro: "Vila Isabel", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Roda Mas Não Sai", local: "Praça Pres. Aguirre Cerda", bairro: "Centro", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "14h", nome: "Bloco Carnavalesco Vinil Social Da Abolição", local: "R. Afonso Ferreira", bairro: "Engenho de Dentro", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Vem cá Minha Flor", local: "Quadra do Cardosão (Cardoso Junior 420)", bairro: "Laranjeiras", obs: "Bloco participa do baile do Cardosão. Terão outras atrações como Sambotica, MC Marcio e DJ Pivete", instagram: "https://www.instagram.com/sambotica.oficial/"},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Bloco Flor De Lis", local: "Largo São Francisco de Paula", bairro: "Centro", obs: "Djavan + Elis + Hermeto", instagram: "https://www.instagram.com/blocoflordelis/"},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Banda De Ipanema", local: "R. Gomes Carneiro", bairro: "Ipanema", obs: "", instagram: "https://www.instagram.com/bandadeipanema/"},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Carioca Da Gema", local: "R. dos Arcos", bairro: "Lapa", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Dna Suburbano", local: "Estr. do Portela", bairro: "Madureira", obs: "A Associação Cultural, Social tem como objetivo o desenvolvimento, o debate, a pesquisa de atividades culturais do subúrbio do rio de janeiro.", instagram: "https://www.instagram.com/dna_suburbano_oficial/"},
+            {dia: "Sábado - 14/02", hora: "15h", nome: "Bloco Do Quilombo Da Glória", local: "R. Cândido Mendes", bairro: "Glória", obs: "", instagram: "https://www.instagram.com/blocodoquilombodagloria/"},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Bloco Carnavalesco Amigos Da Esquina", local: "R. Pernambuco", bairro: "Encantado", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Cordão Alegria Da Tijuca", local: "R. Afonso Pena", bairro: "Tijuca", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Bloco Carnavalesco Bambas Do Curuzu", local: "R. Curuzu", bairro: "São Cristóvão", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Chora 10", local: "R. São Miguel", bairro: "Tijuca", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Cordão Do Prata Preta", local: "Praça da Harmonia", bairro: "Gamboa", obs: "Nota mil", instagram: "https://www.instagram.com/cordaodopratapreta/"},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Grbc Aconteceu", local: "Largo das Neves", bairro: "Santa Teresa", obs: "", instagram: ""},
+            {dia: "Sábado - 14/02", hora: "16h", nome: "Bloco Do Tio Tonho", local: "R. Caungula", bairro: "Jacarepaguá", obs: "", instagram: ""}
+        ];
+
+        let filteredBlocos = [...blocos];
+
+        // Populate filters
+        const bairros = [...new Set(blocos.map(b => b.bairro).filter(b => b))].sort();
+        const horarios = [...new Set(blocos.map(b => b.hora))].sort();
+
+        const bairroSelect = document.getElementById('bairroFilter');
+        bairros.forEach(bairro => {
+            const option = document.createElement('option');
+            option.value = bairro;
+            option.textContent = bairro;
+            bairroSelect.appendChild(option);
+        });
+
+        const horaSelect = document.getElementById('horaFilter');
+        horarios.forEach(hora => {
+            const option = document.createElement('option');
+            option.value = hora;
+            option.textContent = hora;
+            horaSelect.appendChild(option);
+        });
+
+        function renderBlocos() {
+            const container = document.getElementById('blocosContainer');
+            container.innerHTML = '';
+
+            if (filteredBlocos.length === 0) {
+                container.innerHTML = '<div class="no-results">😢 Nenhum bloco encontrado com esses filtros</div>';
+                updateStats();
+                return;
+            }
+
+            const blocosPorDia = {};
+            filteredBlocos.forEach(bloco => {
+                if (!blocosPorDia[bloco.dia]) {
+                    blocosPorDia[bloco.dia] = [];
+                }
+                blocosPorDia[bloco.dia].push(bloco);
+            });
+
+            Object.keys(blocosPorDia).sort().forEach(dia => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = dia;
+                container.appendChild(dayHeader);
+
+                const grid = document.createElement('div');
+                grid.className = 'blocos-grid';
+
+                blocosPorDia[dia].forEach(bloco => {
+                    const card = document.createElement('div');
+                    card.className = 'bloco-card';
+
+                    let instagramLink = '';
+                    if (bloco.instagram) {
+                        instagramLink = `<a href="${bloco.instagram}" target="_blank" class="instagram-link">📸 Instagram</a>`;
+                    }
+
+                    let observacoes = '';
+                    if (bloco.obs) {
+                        observacoes = `<div class="bloco-observacoes">${bloco.obs}</div>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="bloco-header">
+                            <div class="bloco-nome">${bloco.nome}</div>
+                            <div class="bloco-hora">${bloco.hora}</div>
+                        </div>
+                        <div class="bloco-info">
+                            <strong>📍 Local:</strong> ${bloco.local}${bloco.bairro ? ` - ${bloco.bairro}` : ''}
+                        </div>
+                        ${observacoes}
+                        ${instagramLink}
+                    `;
+
+                    grid.appendChild(card);
+                });
+
+                container.appendChild(grid);
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const stats = document.getElementById('stats');
+            stats.textContent = `🎉 ${filteredBlocos.length} bloco${filteredBlocos.length !== 1 ? 's' : ''} encontrado${filteredBlocos.length !== 1 ? 's' : ''}`;
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const dayFilter = document.getElementById('dayFilter').value;
+            const bairroFilter = document.getElementById('bairroFilter').value;
+            const horaFilter = document.getElementById('horaFilter').value;
+
+            filteredBlocos = blocos.filter(bloco => {
+                const matchesSearch = bloco.nome.toLowerCase().includes(searchTerm) || 
+                                    bloco.local.toLowerCase().includes(searchTerm) ||
+                                    bloco.obs.toLowerCase().includes(searchTerm);
+                const matchesDay = !dayFilter || bloco.dia === dayFilter;
+                const matchesBairro = !bairroFilter || bloco.bairro === bairroFilter;
+                const matchesHora = !horaFilter || bloco.hora === horaFilter;
+
+                return matchesSearch && matchesDay && matchesBairro && matchesHora;
+            });
+
+            renderBlocos();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('dayFilter').addEventListener('change', applyFilters);
+        document.getElementById('bairroFilter').addEventListener('change', applyFilters);
+        document.getElementById('horaFilter').addEventListener('change', applyFilters);
+
+        // Initial render
+        renderBlocos();
+    </script>
+</body>
+</html>
